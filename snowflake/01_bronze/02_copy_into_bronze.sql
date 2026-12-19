@@ -1,8 +1,4 @@
--- ============================================================
--- Owner: Member 2 (Snowflake Ingestion & Bronze)
--- Purpose: COPY INTO Bronze tables from S3 External Stage
--- Prerequisite: Run 00_setup/*.sql and upload data/raw/ to S3
--- ============================================================
+
 
 
 COPY INTO BRONZE.RAW_VEHICLE_MASTER (vin, model_code, variant, engine_type, fuel_type, model_year, _source_file)
@@ -71,7 +67,8 @@ COPY INTO BRONZE.RAW_FACT_SALES_CDC (
     dealer_code, invoice_date, units_sold, gross_amount, discount_amount, net_sales_amount, currency, _source_file
 )
 FROM (
-    SELECT $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, METADATA$FILENAME
+    SELECT $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13,
+    METADATA$FILENAME
     FROM @BRONZE.S3_RAW_STAGE/incremental_cdc/
 )
 PATTERN = '.*fact_sales_.*[.]csv'
