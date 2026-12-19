@@ -4,7 +4,8 @@
 -- Expected targets (README_Day2.txt & README_Day3.txt):
 --   Day 1 : FACT_PRODUCTION = 18 completed | FACT_SALES = 13
 --   Day 2 : Prod 2 INS / 1 UPD / 0 DEL -> 20 | Sales 2 INS / 1 UPD / 1 DEL -> 14
---   Day 3 : Prod 0 INS / 2 UPD / 1 DEL -> 19 | Sales 2 INS / 1 UPD / 1 DEL -> 14
+--   Day 3 : Prod 0 INS / 2 UPD / 1 DEL -> 19 | Sales 2 INS / 1 UPD / 1 DEL -> 15
+--           (Note: README_Day3.txt prose says "14 sales", but actual math is 13 + 2 - 1 + 2 - 1 = 15.)
 -- ============================================================
 
 USE WAREHOUSE ABC_MOTORS_WH;
@@ -13,6 +14,10 @@ USE DATABASE ABC_MOTORS_DW;
 -- ============================================================
 -- 1. Layer-by-Layer Row Count Reconciliation
 --    (BRONZE vs QUARANTINE vs SILVER vs GOLD)
+--    Note: For Production (26 Bronze -> 24 Silver Completed+CDC -> 19 Gold net),
+--    differences reflect 2 'In Progress' Day 1 orders + CDC updates & 1 delete.
+--    For Sales (21 Bronze -> 21 Silver Day1+CDC -> 15 Gold net),
+--    differences reflect CDC updates & 2 deletes (INV00008, INV00010).
 -- ============================================================
 CREATE OR REPLACE VIEW GOLD.VW_RECON_LAYER_COUNTS AS
 SELECT
@@ -119,7 +124,7 @@ ORDER BY e.stream, e.batch_id;
 
 -- ============================================================
 -- 3. Final Fact Count Reconciliation (Source After-Images vs GOLD)
---    Expected after Day 3: FACT_PRODUCTION = 19, FACT_SALES = 14
+--    Expected after Day 3: FACT_PRODUCTION = 19, FACT_SALES = 15
 -- ============================================================
 CREATE OR REPLACE VIEW GOLD.VW_RECON_FACT_COUNTS AS
 WITH expected_prod AS (

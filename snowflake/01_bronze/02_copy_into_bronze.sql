@@ -1,6 +1,14 @@
+-- ============================================================
+-- Owner: Member 2 (Snowflake Ingestion & Bronze)
+-- Purpose: Load raw Day 1, Day 2, and Day 3 CSVs from AWS S3
+--          into Snowflake BRONZE tables using COPY INTO
+-- Note: Re-running COPY INTO skips already-loaded files by default.
+-- ============================================================
 
+USE WAREHOUSE ABC_MOTORS_WH;
+USE DATABASE ABC_MOTORS_DW;
 
-
+-- Day 1: Vehicle Master (expected: 20 rows)
 COPY INTO BRONZE.RAW_VEHICLE_MASTER (vin, model_code, variant, engine_type, fuel_type, model_year, _source_file)
 FROM (
     SELECT $1, $2, $3, $4, $5, $6, METADATA$FILENAME

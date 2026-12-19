@@ -310,9 +310,10 @@ WHEN NOT MATCHED AND s.operation IN ('INSERT', 'UPDATE')
     );
 
 -- ============================================================
--- PART D: DAY 3 Incremental CDC (Expected: Prod=19, Sales=14)
--- Production: 0 INSERT, 2 UPDATE (PO00020, PO00012), 1 DELETE (PO00018)
--- Sales:      2 INSERT (INV00016, INV00017), 1 UPDATE (INV00014), 1 DELETE (INV00010)
+-- PART D: DAY 3 Incremental CDC (Expected: Prod=19, Sales=15)
+-- Production: 0 INSERT, 2 UPDATE (PO00020, PO00012), 1 DELETE (PO00018) -> 20 - 1 = 19
+-- Sales:      2 INSERT (INV00016, INV00017), 1 UPDATE (INV00014), 1 DELETE (INV00010) -> 14 + 2 - 1 = 15
+--             (Note: README_Day3.txt prose contains a typo saying 14; actual row math is 15.)
 -- ============================================================
 MERGE INTO GOLD.FACT_PRODUCTION t
 USING (
@@ -444,7 +445,7 @@ WHERE f.vehicle_key = -1
   AND f.vin = dv.vin
   AND dv.vehicle_key <> -1;
 
--- Quick post-load verification (Expect: FACT_PRODUCTION = 19, FACT_SALES = 14)
+-- Quick post-load verification (Expect: FACT_PRODUCTION = 19, FACT_SALES = 15)
 SELECT 'GOLD.FACT_PRODUCTION' AS table_name, COUNT(*) AS row_count FROM GOLD.FACT_PRODUCTION
 UNION ALL
 SELECT 'GOLD.FACT_SALES', COUNT(*) FROM GOLD.FACT_SALES;

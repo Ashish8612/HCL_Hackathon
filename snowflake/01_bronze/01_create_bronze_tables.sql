@@ -1,3 +1,11 @@
+-- ============================================================
+-- Owner: Member 2 (Snowflake Ingestion & Bronze)
+-- Purpose: Create raw Bronze landing tables (all STRING columns
+--          so unexpected formats never break raw ingestion)
+-- ============================================================
+
+USE WAREHOUSE ABC_MOTORS_WH;
+USE DATABASE ABC_MOTORS_DW;
 
 CREATE TABLE IF NOT EXISTS BRONZE.RAW_VEHICLE_MASTER (
     vin           STRING,

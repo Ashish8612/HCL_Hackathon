@@ -1,4 +1,4 @@
-# Non-secret pipeline configuration placeholders
+# Non-secret pipeline configuration
 
 project:
   name: abc-motors-data-platform
@@ -6,7 +6,7 @@ project:
 
 aws:
   region: ap-south-1
-  bucket_name: abc-motors-raw-data # TODO: replace with actual S3 bucket
+  bucket_name: car-manufacturing-pipeline-webcoders
   prefixes:
     vehicle_master: raw/vehicle_master/
     production_orders: raw/production_orders/
@@ -23,6 +23,6 @@ snowflake:
     bronze: BRONZE
     silver: SILVER
     gold: GOLD
-    audit: AUDIT # Optional: quarantine & reconciliation logs
+    audit: AUDIT
   storage_integration: S3_ABC_MOTORS_INT
   external_stage: BRONZE.S3_RAW_STAGE

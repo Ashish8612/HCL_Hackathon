@@ -3,6 +3,8 @@
 -- Purpose: Pipeline Audit Run Log & Snowflake Task DAG Skeleton
 --          (Bronze -> Silver -> Gold -> Reconciliation)
 -- Note: Tasks are created in SUSPENDED state to avoid idle credit usage.
+-- For this college hackathon demo, manual sequential execution is recommended
+-- (see docs/demo_checklist.md). Automated Task DAG scheduling is OPTIONAL.
 -- ============================================================
 
 USE ROLE ACCOUNTADMIN;

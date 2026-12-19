@@ -1,10 +1,16 @@
+-- ============================================================
+-- Owner: Member 3 (Silver Layer & Data Quality)
+-- Purpose: Clean, standardize, validate, quarantine, and
+--          deduplicate Bronze -> Silver (idempotent MERGE)
+-- ============================================================
 
 USE WAREHOUSE ABC_MOTORS_WH;
 USE DATABASE ABC_MOTORS_DW;
 
-
+-- Clear quarantine table so re-runs do not duplicate DQ findings
 TRUNCATE TABLE AUDIT.QUARANTINE_RECORDS;
 
+-- 1. Reference Tables (Model, Plant, Dealer, Calendar)
 MERGE INTO SILVER.REF_MODEL_CATALOG t
 USING (
     SELECT
@@ -110,6 +116,7 @@ WHEN NOT MATCHED THEN INSERT (date_key, full_date, day, month, quarter, year, we
 VALUES (s.date_key, s.full_date, s.day, s.month, s.quarter, s.year, s.week, s.day_name, s._source_file);
 
 
+-- 2. Vehicle Master (VIN must be 17 chars, valid model_year)
 INSERT INTO AUDIT.QUARANTINE_RECORDS (source_table, business_key, error_reason, raw_payload, _source_file)
 SELECT
     'BRONZE.RAW_VEHICLE_MASTER',
@@ -155,6 +162,7 @@ WHEN NOT MATCHED THEN INSERT (vin, model_code, variant, engine_type, fuel_type, 
 VALUES (s.vin, s.model_code, s.variant, s.engine_type, s.fuel_type, s.model_year, s._source_file);
 
 
+-- 3. Production Orders (Day 1: keep Completed + In Progress; reject bad rows)
 INSERT INTO AUDIT.QUARANTINE_RECORDS (source_table, business_key, error_reason, raw_payload, _source_file)
 SELECT
     'BRONZE.RAW_PRODUCTION_ORDERS',
@@ -226,6 +234,7 @@ VALUES (
 );
 
 
+-- 4. Dealer Sales (Day 1: standardize INR & check net = gross - discount)
 INSERT INTO AUDIT.QUARANTINE_RECORDS (source_table, business_key, error_reason, raw_payload, _source_file)
 SELECT
     'BRONZE.RAW_DEALER_SALES',
@@ -303,6 +312,7 @@ VALUES (
 
 
 
+-- 5. Day 2 & Day 3 Incremental CDC (dedup by latest change_timestamp)
 INSERT INTO AUDIT.QUARANTINE_RECORDS (source_table, business_key, error_reason, raw_payload, _source_file)
 SELECT
     'BRONZE.RAW_FACT_PRODUCTION_CDC',
