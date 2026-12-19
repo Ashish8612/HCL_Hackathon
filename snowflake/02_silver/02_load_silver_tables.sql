@@ -1,0 +1,12 @@
+-- ============================================================
+-- Owner: Member 3 (Silver Layer & Data Quality)
+-- Purpose: Clean, standardize, deduplicate, and load Bronze -> Silver
+-- ============================================================
+
+-- Rules to apply (see docs/data_dictionary.md):
+-- 1. VIN: UPPER(TRIM(vin)), enforce length = 17, reject null/invalid to AUDIT.QUARANTINE_RECORDS
+-- 2. Standardize model, plant, dealer, defect codes, currency, and timestamps
+-- 3. Deduplicate on business keys (e.g., unique production_order_id + VIN, invoice_id + line_no + VIN)
+-- 4. Flatten JSON quality inspection arrays into SILVER.QUALITY_INSPECTION_DETAIL
+-- 5. Distinguish sales returns (negative qty) and cancellations from posted invoices
+-- 6. Compute Net_Sales_Amount = Gross_Amount - Discount_Amount

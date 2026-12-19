@@ -1,0 +1,11 @@
+-- ============================================================
+-- Owner: Member 4 (Gold Layer & Data Warehouse)
+-- Purpose: Idempotent MERGE/upsert loads from Silver -> Gold
+-- ============================================================
+
+-- TODO:
+-- 1. Populate/MERGE the 5 dimensions first (seed 'No Defect' & 'Unknown' = -1 members)
+-- 2. Aggregate SILVER.QUALITY_INSPECTION_DETAIL to production-order + VIN grain (primary defect, defect_count, rework_hours, first_pass_flag)
+-- 3. MERGE GOLD.FACT_PRODUCTION (use -1 if dimension missing; backfill on future runs)
+-- 4. MERGE GOLD.FACT_SALES      (use -1 if dimension missing; backfill on future runs)
+-- 5. Verify re-running this script creates zero duplicate rows (idempotency)

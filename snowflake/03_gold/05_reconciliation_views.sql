@@ -1,0 +1,22 @@
+-- ============================================================
+-- Owner: Member 4 (Gold Layer & Data Warehouse)
+-- Purpose: Source -> Bronze -> Silver -> Gold & CDC Reconciliation Views
+-- ============================================================
+
+-- Expected reconciliation targets from README_Day2.txt & README_Day3.txt:
+--
+-- Day 1 (Initial Completed Load):
+--   GOLD.FACT_PRODUCTION : 18 completed orders (PO00019, PO00020 are 'In Progress')
+--   GOLD.FACT_SALES      : 13 invoices (INV00001 - INV00013)
+--
+-- Day 2 (Batch 2026-12-16):
+--   Production CDC       : 2 INSERT (PO00019, PO00020), 1 UPDATE (PO00006), 0 DELETE  -> Total Gold: 20
+--   Sales CDC            : 2 INSERT (INV00014, INV00015), 1 UPDATE (INV00005), 1 DELETE (INV00008) -> Total Gold: 14
+--
+-- Day 3 (Batch 2026-12-17):
+--   Production CDC       : 0 INSERT, 2 UPDATE (PO00020, PO00012), 1 DELETE (PO00018) -> Total Gold: 19
+--   Sales CDC            : 2 INSERT (INV00016, INV00017), 1 UPDATE (INV00014), 1 DELETE (INV00010) -> Total Gold: 14
+--
+-- Required Dim_Defect members: 'NONE' (No Defect), 'PAINT'
+--
+-- TODO: Implement SQL views comparing Bronze counts, CDC ops, Quarantine counts, Silver valid counts, and Gold totals.

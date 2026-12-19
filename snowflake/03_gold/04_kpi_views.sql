@@ -1,0 +1,19 @@
+-- ============================================================
+-- Owner: Member 4 (Gold Layer & Data Warehouse)
+-- Purpose: Gold KPI Views for Power BI Dashboard
+-- ============================================================
+
+-- TODO: Create views for Core KPIs:
+-- Manufacturing & Quality:
+--   1. Production Volume           = SUM(Units_Produced) by plant/model/day
+--   2. Avg Manufacturing Hours     = SUM(Actual_Hours) / SUM(Units_Produced) (excl. zero units)
+--   3. First-Pass Yield (%)        = 100 * SUM(First_Pass_Flag) / COUNT(completed inspected VINs)
+--   4. Defects per 100 Vehicles    = 100 * SUM(Defect_Count) / SUM(Units_Produced)
+--   5. Rework Hours per Vehicle    = SUM(Rework_Hours) / SUM(Units_Produced)
+--
+-- Sales & Distribution:
+--   6. Total Vehicles Sold         = SUM(Units_Sold) by model/dealer/region/month
+--   7. Net Revenue                 = SUM(Net_Sales_Amount)
+--   8. Avg Selling Price           = SUM(Net_Sales_Amount) / SUM(Units_Sold) (positive completed sales)
+--   9. Discount Rate (%)           = 100 * SUM(Discount_Amount) / SUM(Gross_Amount)
+--  10. Production-to-Sale Lead Time = invoice_date - actual_completion_date per sold VIN (no return/resale double-count)

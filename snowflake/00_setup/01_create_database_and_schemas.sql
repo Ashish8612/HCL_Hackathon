@@ -1,0 +1,12 @@
+-- ============================================================
+-- Owner: Member 2 (Snowflake Ingestion & Bronze)
+-- Purpose: Create warehouse, database, and Medallion schemas
+-- ============================================================
+
+-- TODO:
+-- 1. CREATE WAREHOUSE IF NOT EXISTS ABC_MOTORS_WH ...
+-- 2. CREATE DATABASE IF NOT EXISTS ABC_MOTORS_DW;
+-- 3. CREATE SCHEMA IF NOT EXISTS ABC_MOTORS_DW.BRONZE;
+-- 4. CREATE SCHEMA IF NOT EXISTS ABC_MOTORS_DW.SILVER;
+-- 5. CREATE SCHEMA IF NOT EXISTS ABC_MOTORS_DW.GOLD;
+-- 6. CREATE SCHEMA IF NOT EXISTS ABC_MOTORS_DW.AUDIT; -- quarantine, run logs, reconciliation

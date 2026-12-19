@@ -1,0 +1,25 @@
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python (if helper scripts are added later)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Note: Small hackathon sample datasets under data/raw/ are tracked for team sharing.
+# Uncomment the lines below if you add large production extracts later:
+# data/raw/*/*
+# !data/raw/*/.gitkeep
+
+# Temporary Power BI cache / lock files
+*.tmp
+*.pbix.bak

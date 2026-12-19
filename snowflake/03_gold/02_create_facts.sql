@@ -1,0 +1,15 @@
+-- ============================================================
+-- Owner: Member 4 (Gold Layer & Data Warehouse)
+-- Purpose: Create the 2 Fact Tables
+-- ============================================================
+
+-- TODO: Create Fact tables at exact grain specified in problem statement:
+-- 1. GOLD.FACT_PRODUCTION
+--    Grain: 1 row per production order per VIN
+--    Keys: Date_Key (completion), Vehicle_Key, Plant_Key, Defect_Key (primary / 'No Defect'), Production_Order_ID
+--    Measures: Units_Produced, Actual_Hours, Rework_Hours, Defect_Count, First_Pass_Flag
+--
+-- 2. GOLD.FACT_SALES
+--    Grain: 1 row per invoice line per VIN
+--    Keys: Date_Key (invoice), Vehicle_Key, Dealer_Key, Invoice_ID, Line_No
+--    Measures: Units_Sold, Gross_Amount, Discount_Amount, Net_Sales_Amount

@@ -1,0 +1,11 @@
+-- ============================================================
+-- Owner: Member 3 (Silver Layer & Data Quality)
+-- Purpose: Automated SQL data quality validation checks
+-- ============================================================
+
+-- TODO: Add validation queries checking:
+-- 1. Null / invalid VINs (length <> 17)
+-- 2. Duplicate business keys across Silver tables
+-- 3. Negative hours / invalid dates (completion < start)
+-- 4. Orphan foreign keys (unknown plant_code, dealer_code, VIN)
+-- 5. Quarantine counts grouped by source_table and error_reason

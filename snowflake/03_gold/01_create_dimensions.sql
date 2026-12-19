@@ -1,0 +1,11 @@
+-- ============================================================
+-- Owner: Member 4 (Gold Layer & Data Warehouse)
+-- Purpose: Create the 5 Conformed Dimension Tables
+-- ============================================================
+
+-- TODO: Create Star Schema dimensions (include unknown member key = -1 for late-arriving dims):
+-- 1. GOLD.DIM_DATE     (PK: Date_Key)
+-- 2. GOLD.DIM_VEHICLE  (PK: Vehicle_Key, BK: VIN)
+-- 3. GOLD.DIM_PLANT    (PK: Plant_Key, BK: Plant_Code)
+-- 4. GOLD.DIM_DEALER   (PK: Dealer_Key, BK: Dealer_Code)
+-- 5. GOLD.DIM_DEFECT   (PK: Defect_Key, BK: Defect_Code -- include dedicated 'No Defect' row)

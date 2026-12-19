@@ -1,0 +1,28 @@
+# Non-secret pipeline configuration placeholders
+
+project:
+  name: abc-motors-data-platform
+  currency: INR
+
+aws:
+  region: ap-south-1
+  bucket_name: abc-motors-raw-data # TODO: replace with actual S3 bucket
+  prefixes:
+    vehicle_master: raw/vehicle_master/
+    production_orders: raw/production_orders/
+    quality_inspection: raw/quality_inspection/
+    dealer_sales: raw/dealer_sales/
+    reference: raw/reference/
+    incremental_day2: raw/incremental_cdc/day2/
+    incremental_day3: raw/incremental_cdc/day3/
+
+snowflake:
+  warehouse: ABC_MOTORS_WH
+  database: ABC_MOTORS_DW
+  schemas:
+    bronze: BRONZE
+    silver: SILVER
+    gold: GOLD
+    audit: AUDIT # Optional: quarantine & reconciliation logs
+  storage_integration: S3_ABC_MOTORS_INT
+  external_stage: BRONZE.S3_RAW_STAGE
