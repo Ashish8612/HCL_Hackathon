@@ -4,7 +4,7 @@
 -- Prerequisite: Run 00_setup/*.sql and upload data/raw/ to S3
 -- ============================================================
 
--- Day 1: Vehicle Master
+
 COPY INTO BRONZE.RAW_VEHICLE_MASTER (vin, model_code, variant, engine_type, fuel_type, model_year, _source_file)
 FROM (
     SELECT $1, $2, $3, $4, $5, $6, METADATA$FILENAME
@@ -12,7 +12,7 @@ FROM (
 )
 FILE_FORMAT = (FORMAT_NAME = BRONZE.FF_CSV);
 
--- Day 1: Production Orders CDC
+
 COPY INTO BRONZE.RAW_PRODUCTION_ORDERS (
     production_order_id, vin, plant_code, planned_start, planned_completion,
     actual_start, actual_completion, status, units_produced, standard_hours, actual_hours, _source_file
@@ -23,7 +23,8 @@ FROM (
 )
 FILE_FORMAT = (FORMAT_NAME = BRONZE.FF_CSV);
 
--- Day 1: Dealer Sales
+
+
 COPY INTO BRONZE.RAW_DEALER_SALES (
     invoice_id, invoice_line_no, vin, dealer_code, invoice_date,
     quantity, gross_sales_amount, discount_amount, net_sales_amount, currency, _source_file
@@ -34,7 +35,8 @@ FROM (
 )
 FILE_FORMAT = (FORMAT_NAME = BRONZE.FF_CSV);
 
--- Day 1: Reference Data
+
+
 COPY INTO BRONZE.RAW_REF_MODEL_CATALOG (model_code, model_name, body_type, engine_type, fuel_type, _source_file)
 FROM (SELECT $1, $2, $3, $4, $5, METADATA$FILENAME FROM @BRONZE.S3_RAW_STAGE/reference/model_catalog.csv)
 FILE_FORMAT = (FORMAT_NAME = BRONZE.FF_CSV);
@@ -51,14 +53,14 @@ COPY INTO BRONZE.RAW_REF_CALENDAR (date_key, full_date, day, month, quarter, yea
 FROM (SELECT $1, $2, $3, $4, $5, $6, $7, $8, METADATA$FILENAME FROM @BRONZE.S3_RAW_STAGE/reference/calendar.csv)
 FILE_FORMAT = (FORMAT_NAME = BRONZE.FF_CSV);
 
--- Day 2 & Day 3: Incremental CDC Fact Loads
--- TODO: Run Day 2 first, then Day 3 (or filter with PATTERN => '.*day2.*' / '.*day3.*')
+
 COPY INTO BRONZE.RAW_FACT_PRODUCTION_CDC (
     batch_id, change_timestamp, operation, production_order_id, vin, plant_code,
     completion_date, units_produced, actual_hours, rework_hours, defect_count, primary_defect_code, first_pass_flag, _source_file
 )
 FROM (
-    SELECT $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, METADATA$FILENAME
+    SELECT $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13,
+    METADATA$FILENAME
     FROM @BRONZE.S3_RAW_STAGE/incremental_cdc/
 )
 PATTERN = '.*fact_production_.*[.]csv'
